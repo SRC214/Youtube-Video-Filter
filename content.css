@@ -1,0 +1,29 @@
+[data-yvf-hidden="remove"] {
+  display: none !important;
+}
+
+[data-yvf-hidden="blur"] {
+  filter: blur(14px) grayscale(0.7) !important;
+  opacity: 0.35 !important;
+  transition: filter 0.25s ease, opacity 0.25s ease !important;
+}
+
+[data-yvf-hidden="blur"]:hover,
+[data-yvf-hidden="blur"]:focus-within {
+  filter: blur(0) grayscale(0) !important;
+  opacity: 1 !important;
+}
+
+[data-yvf-placeholder] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 1px dashed rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  color: #888;
+  font-size: 13px;
+  background: rgba(128, 128, 128, 0.06);
+}

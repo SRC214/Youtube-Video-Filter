@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>YouTube 视频筛选屏蔽器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title-row">
+      <h1>YouTube 筛选屏蔽器</h1>
+      <label class="switch" title="启用/停用屏蔽">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num" id="statToday">0</span><span class="lbl">今日屏蔽</span></div>
+      <div class="stat"><span class="num" id="statTotal">0</span><span class="lbl">累计屏蔽</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="title">标题关键词</button>
+    <button class="tab" data-tab="channel">频道关键词</button>
+    <button class="tab" data-tab="settings">设置</button>
+  </nav>
+
+  <main>
+    <section class="pane active" id="pane-title">
+      <div class="input-row">
+        <input type="text" id="inputTitle" placeholder="输入标题关键词，例如：游戏解说" maxlength="120" />
+        <button class="btn primary" id="addTitle">添加</button>
+      </div>
+      <div class="hint">包含任一关键词的视频标题将被屏蔽。</div>
+      <ul class="keyword-list" id="listTitle"></ul>
+      <div class="empty" id="emptyTitle">还没有添加任何标题关键词。</div>
+    </section>
+
+    <section class="pane" id="pane-channel">
+      <div class="input-row">
+        <input type="text" id="inputChannel" placeholder="输入频道名关键词，例如：某某频道" maxlength="120" />
+        <button class="btn primary" id="addChannel">添加</button>
+      </div>
+      <div class="hint">频道名包含任一关键词的视频将被屏蔽。</div>
+      <ul class="keyword-list" id="listChannel"></ul>
+      <div class="empty" id="emptyChannel">还没有添加任何频道关键词。</div>
+    </section>
+
+    <section class="pane" id="pane-settings">
+      <label class="check-row">
+        <input type="checkbox" id="caseSensitive" />
+        <span>区分大小写匹配</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="wholeWord" />
+        <span>仅匹配完整词（英文/数字边界）</span>
+      </label>
+
+      <div class="field-row">
+        <span class="field-label">屏蔽方式</span>
+        <div class="radio-group">
+          <label><input type="radio" name="hideMode" value="remove" /> 完全隐藏</label>
+          <label><input type="radio" name="hideMode" value="blur" /> 模糊（悬停可见）</label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="action-row">
+        <button class="btn" id="btnExport">导出配置</button>
+        <button class="btn" id="btnImport">导入配置</button>
+        <input type="file" id="fileImport" accept="application/json" hidden />
+      </div>
+
+      <div class="action-row">
+        <button class="btn danger-ghost" id="btnResetStats">清零统计</button>
+        <button class="btn danger-ghost" id="btnClearAll">清空所有关键词</button>
+      </div>
+
+      <div class="meta">v1.0.0 · Manifest V3</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
